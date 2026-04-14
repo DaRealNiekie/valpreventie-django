@@ -2,50 +2,60 @@ body {
     background-color: #f0f67f67;
     font-family: "Lucida Console", "Courier New", monospace;
     color: orange;
-    margin: 10px;
-    padding: 20%;
+    margin: 1px;
+    padding: 5%;
     text-align: center;
+}
 
+.answer-row1 {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
 }
 
 h1 {
-    background-color: black;
-    color: white;
+    background-color: #f0f67f80;
+    border-radius: 25px;
+    color: peru;
     text-align: center;
     padding: 10px;
+    box-shadow: 5px 5px 10px 5px darkgoldenrod;
 }
 
 h2 {
-    border: 1px solid black;
+    border: 2px solid black;
     border-radius: 25px;
     border-color: purple;
-    color: wheat;
+    color: palevioletred;
     text-align: center;
     padding: 10px;
 }
 
-.button1ja {
-    background-color: green;
-    color: white;
+.answer-btn {
     border: none;
-    padding: 10px 20px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
+    border-radius: 10px;
+    padding: 12px 22px;
     font-size: 16px;
-    margin: 4px 2px;
+    font-weight: 700;
+    color: white;
     cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
-.button1nee {
-    background-color: red;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-    margin: 4px 2px;
-    cursor: pointer;
+.answer-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.answer-btn:active {
+    transform: translateY(0);
+}
+
+.yes {
+    background: #1f9d55;
+}
+
+.no {
+    background: #d64545;
 }

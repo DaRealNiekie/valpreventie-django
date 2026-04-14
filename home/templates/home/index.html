@@ -9,19 +9,25 @@
     <link rel="stylesheet" type="text/css" href="{% static 'home/style.css' %}">
 </head>
 <body>
-    <h1>Valpreventie</h1>
-    <p>Hallo, dit is het begin van de website van valpreventie.</p>
-    <p>Huidige tijd: {{ nu }}</p>
-    <h2>eerste vraag!</h2>
-    <p1>val je vaak?</p1>
-    <button>ja</button>
-    <button>nee</button>
-    <h2>tweede vraag!</h2>
-    <p2>ben je bang om te vallen?</p2>
-    <button class ="button1ja" >ja</button>
-    <button class ="button1nee" >nee</button>
-
+    <h1>eerste vraag</h1>
+    <div class="answer-row1">
+<p>dit is een testje</p>
+<button class="answer-btn yes" data-answer="ja">Ja</button>
+<button class="answer-btn no" data-answer="nee">Nee</button>
+</div>
 </body>
+<script>
+const buttons = document.querySelectorAll(".answer-btn");
+const feedback = document.getElementById("feedback");
+
+
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const answer = btn.dataset.answer;
+      feedback.textContent = "Je koos: " + answer;
+    });
+  });
+</script>
 
 
 </html>
