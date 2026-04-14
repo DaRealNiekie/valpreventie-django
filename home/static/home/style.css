@@ -1,0 +1,51 @@
+body {
+    background-color: #f0f67f67;
+    font-family: "Lucida Console", "Courier New", monospace;
+    color: orange;
+    margin: 10px;
+    padding: 20%;
+    text-align: center;
+
+}
+
+h1 {
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+h2 {
+    border: 1px solid black;
+    border-radius: 25px;
+    border-color: purple;
+    color: wheat;
+    text-align: center;
+    padding: 10px;
+}
+
+.button1ja {
+    background-color: green;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+}
+
+.button1nee {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+}
