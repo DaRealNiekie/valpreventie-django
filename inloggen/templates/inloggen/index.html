@@ -11,8 +11,32 @@
 </head>
 <body>
     {% include 'shared/navbar.html' %}
-    <h1>Inloggen</h1>
-    <p>Welkom bij Valpreventie. Log in om verder te gaan.</p>
+    <main class="auth-page login-page">
+        <section class="auth-card">
+            <p class="auth-kicker">Valpreventie</p>
+            <h1>Inloggen</h1>
+            <p class="auth-intro">Log in om verder te gaan met de vragenlijst.</p>
+
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+
+            <form method="post" class="auth-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="username">Gebruikersnaam</label>
+                    <input type="text" name="username" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Wachtwoord</label>
+                    <input type="password" name="password" id="password" required>
+                </div>
+                <button type="submit" class="btn">Inloggen</button>
+            </form>
+
+            <p class="auth-switch">Heb je nog geen account? <a href="{% url 'inloggen:register' %}">Registreer nu</a></p>
+        </section>
+    </main>
     {% include 'shared/footer.html' %}
 </body>
 </html>
