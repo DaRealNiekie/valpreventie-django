@@ -1,0 +1,54 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valpreventie</title>
+
+    <link rel="stylesheet" type="text/css" href="{% static 'shared/style.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'vragen/style.css' %}">
+</head>
+<body>
+    {% include 'shared/navbar.html' %}
+    <h1>Vragen</h1>
+    <a href="{% url 'home' %}">Terug naar home</a>
+
+{% if latest_question_list %}
+    <div class="questions-container">
+    {% for question in latest_question_list %}
+        <div class="question-card">
+            <h2>{{ question.question_text }}</h2>
+            <button type="button" class="answer-btn yes" data-answer="ja" aria-pressed="false">ja</button>
+            <button type="button" class="answer-btn no" data-answer="nee" aria-pressed="false">nee</button>
+        </div>
+    {% endfor %}
+    </div>
+{% else %}
+    <p>Er zijn nog geen vragen toegevoegd.</p>
+{% endif %}
+    {% include 'shared/footer.html' %}
+</body>
+<script>
+const buttons = document.querySelectorAll(".answer-btn");
+
+buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+        const questionBlock = btn.closest(".question-card, .answer-row1");
+
+        if (questionBlock) {
+            questionBlock.querySelectorAll(".answer-btn").forEach(otherBtn => {
+                otherBtn.classList.remove("selected");
+                otherBtn.setAttribute("aria-pressed", "false");
+            });
+        }
+
+        btn.classList.add("selected");
+        btn.setAttribute("aria-pressed", "true");
+        const answer = btn.dataset.answer;
+        alert("Je koos: " + answer);
+    });
+});
+</script>
+</html>

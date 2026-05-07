@@ -1,0 +1,45 @@
+body {
+    background: linear-gradient(180deg, blue 0%, orange 100%);
+    font-family: "Lucida Console", "Courier New", monospace;
+    color: orange;
+    margin: 0;
+    padding: 0 5% 120px 5%;
+    text-align: center;
+    min-height: 80vh;
+}
+
+h1 {
+    background-color: #cfe3ff;
+    border-radius: 25px;
+    color: #173d73;
+    text-align: center;
+    padding: 14px 18px;
+    box-shadow: 0 10px 20px rgba(23, 61, 115, 0.15);
+    display: inline-block;
+}
+
+p {
+    max-width: 680px;
+    margin: 18px auto;
+    font-size: 18px;
+    line-height: 1.6;
+    color: yellow;
+}
+
+a {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: #1f9d55;
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 16px rgba(31, 157, 85, 0.25);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+a:hover {
+    transform: translateY(-2px);
+    opacity: 0.92;
+}

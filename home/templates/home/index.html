@@ -1,33 +1,20 @@
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="nl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Valpreventie</title>
-
+    <title>Home</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'shared/style.css' %}">
     <link rel="stylesheet" type="text/css" href="{% static 'home/style.css' %}">
 </head>
 <body>
-    <h1>eerste vraag</h1>
-    <div class="answer-row1">
-<p>dit is een testje</p>
-<button class="answer-btn yes" data-answer="ja">Ja</button>
-<button class="answer-btn no" data-answer="nee">Nee</button>
-</div>
+    {% include 'shared/navbar.html' %}
+    <h1>home</h1>
+    <p>Deze template hoort bij de nieuwe app vragen.</p>
+    <a href="{% url 'vragen_index' %}">beantwoord hier de vragen</a>
+    {% include 'shared/footer.html' %}
 </body>
-<script>
-const buttons = document.querySelectorAll(".answer-btn");
-const feedback = document.getElementById("feedback");
-
-
-  buttons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      const answer = btn.dataset.answer;
-      feedback.textContent = "Je koos: " + answer;
-    });
-  });
-</script>
-
-
 </html>
+
